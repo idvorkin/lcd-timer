@@ -1,6 +1,9 @@
 app := "build/LCD Timer.app"
 installed := "/Applications/" + file_name(app)
 
+# Shared entry points across Igor's native repos: just build, test, install, run.
+alias build := app
+
 default:
     @just --list
 
