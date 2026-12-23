@@ -12,11 +12,11 @@ public struct KeyInput: Equatable, Sendable {
 
     public var named: Named
     public var characters: String
-    /// Any modifier, Shift included.
+    /// Any modifier held down, Shift included; Caps Lock is not one.
     public var hasModifiers: Bool
 
     public init(_ named: Named = .other, characters: String = "", hasModifiers: Bool = false) {
-        self.named = named
+        self.named = characters == "\u{3}" ? .return : named  // the keypad's Enter, which has no name of its own
         self.characters = characters
         self.hasModifiers = hasModifiers
     }
@@ -47,7 +47,7 @@ public enum KeyCommand: Equatable, Sendable {
         case .delete: self = .backspace
         case .other:
             guard !key.hasModifiers else { return nil }
-            if key.characters == "l" {
+            if key.characters.lowercased() == "l" {  // "L" with Caps Lock on
                 self = .lockOut
                 return
             }

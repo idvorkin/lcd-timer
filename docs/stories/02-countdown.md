@@ -22,6 +22,11 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 - **When:** I type `5`, `0`, `0` and press Return
 - **Then:** the display fills from the right as I type (`00:05`, `00:50`, `05:00`) and Return starts a five-minute countdown
 
+- **Scenario:** The keypad, or Caps Lock on
+- **Given:** the timer window is focused and idle
+- **When:** I type the digits on the keypad and press its Enter, or type them with Caps Lock on
+- **Then:** they set and start the timer as the plain keys do; ⌘, ⌃, ⌥ or Shift held with a digit still leaves it to the system
+
 - **Scenario:** Starting again
 - **Given:** a countdown has finished or was reset
 - **When:** I press Return without typing

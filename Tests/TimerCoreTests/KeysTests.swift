@@ -24,6 +24,10 @@ private func typed(_ characters: String, modifiers: Bool = false) -> KeyInput {
     #expect(command(KeyInput(.delete)) == .backspace)
 }
 
+@Test func theKeypadsEnterStartsTheTime() {
+    #expect(command(typed("\u{3}")) == .commit)
+}
+
 // Story 005: Space starts, pauses and resumes; Escape resets.
 
 @Test func spaceTogglesAndEscapeResets() {
@@ -42,6 +46,10 @@ private func typed(_ characters: String, modifiers: Bool = false) -> KeyInput {
 
 @Test func lLocks() {
     #expect(command(typed("l")) == .lockOut)
+}
+
+@Test func lLocksWithCapsLockOn() {
+    #expect(command(typed("L")) == .lockOut)
 }
 
 @Test func aModifiedDigitOrLGoesToTheSystem() {

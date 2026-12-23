@@ -139,7 +139,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 - **Then:** the app does not quit and the lock stays; the key does what Escape does, so "Are you sure?" asks first
 
 - **Notes:** The duration is the timer's own: L with nothing typed locks for the last time set, and L on a running
-  or paused countdown locks the rest of it. Space does nothing while locked, since a pause would hold the lock
+  or paused countdown locks the rest of it. L locks with Caps Lock on too; Shift-L does not. Space does nothing while locked, since a pause would hold the lock
   forever. The menu bar menu has *Lock Me Out*. ⌥⌘Esc still force-quits: a speed bump, not a jail. ⌘ keys reach
   the app's main menu before the lock screen, so a local key monitor catches them while locked; unlocked, ⌘Q
   quits as usual. The lines

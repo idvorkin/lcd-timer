@@ -12,6 +12,8 @@ extension KeyInput {
         case .delete, .deleteForward: named = .delete
         default: named = .other
         }
-        self.init(named, characters: press.characters, hasModifiers: !press.modifiers.isEmpty)
+        // SwiftUI also counts Caps Lock, and the keypad a key is on, as modifiers; neither is a key held down.
+        let held = press.modifiers.subtracting([.capsLock, .numericPad])
+        self.init(named, characters: press.characters, hasModifiers: !held.isEmpty)
     }
 }
