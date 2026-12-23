@@ -9,7 +9,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 ### User Story 004:
 
 - **Summary:** Type a time like a microwave
-- **Status:** implemented in 4de308b; verified on the host (entry, normalising; since 1cd57dd the key map: digits, Return, Delete, a modified digit left to the system); the keys reaching the window are Igor's check pending
+- **Status:** implemented in 4de308b; verified on the host (entry, normalising; since 1cd57dd the key map: digits, Return, Delete, a modified digit left to the system; since 7a2084b the keypad, its Enter, and Caps Lock, also with SwiftUI's own key presses in a window never shown); the keys reaching the window are Igor's check pending
 
 #### Use Case:
 - **As a** person who knows how long they want
