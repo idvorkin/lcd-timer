@@ -2,7 +2,7 @@ import SwiftUI
 import TimerCore
 
 extension KeyInput {
-    /// SwiftUI's key press as TimerCore reads keys. The only key logic left in the app: naming the keys.
+    /// SwiftUI's key press as TimerCore reads keys. The only key logic left in the app: naming the keys and the modifiers.
     init(_ press: KeyPress) {
         let named: Named
         switch press.key {
@@ -12,8 +12,18 @@ extension KeyInput {
         case .delete, .deleteForward: named = .delete
         default: named = .other
         }
-        // SwiftUI also counts Caps Lock, and the keypad a key is on, as modifiers; neither is a key held down.
-        let held = press.modifiers.subtracting([.capsLock, .numericPad])
-        self.init(named, characters: press.characters, hasModifiers: !held.isEmpty)
+        self.init(named, characters: press.characters, modifiers: Modifiers(press.modifiers))
+    }
+}
+
+extension KeyInput.Modifiers {
+    init(_ modifiers: EventModifiers) {
+        self = []
+        if modifiers.contains(.command) { insert(.command) }
+        if modifiers.contains(.control) { insert(.control) }
+        if modifiers.contains(.option) { insert(.option) }
+        if modifiers.contains(.shift) { insert(.shift) }
+        if modifiers.contains(.capsLock) { insert(.capsLock) }
+        if modifiers.contains(.numericPad) { insert(.numericPad) }
     }
 }

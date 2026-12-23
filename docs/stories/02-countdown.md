@@ -27,6 +27,11 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 - **When:** I type the digits on the keypad and press its Enter, or type them with Caps Lock on
 - **Then:** they set and start the timer as the plain keys do; ⌘, ⌃, ⌥ or Shift held with a digit still leaves it to the system
 
+- **Scenario:** Control-C, which types the same character as the keypad's Enter
+- **Given:** the timer window is focused and idle
+- **When:** I press ⌃C
+- **Then:** the timer does not start; the key is left to the system
+
 - **Scenario:** Starting again
 - **Given:** a countdown has finished or was reset
 - **When:** I press Return without typing
