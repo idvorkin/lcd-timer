@@ -9,7 +9,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 ### User Story 004:
 
 - **Summary:** Type a time like a microwave
-- **Status:** implemented in 4de308b; verified on the host (entry, normalising; since 1cd57dd the key map: digits, Return, Delete, a modified digit left to the system); the keys reaching the window are Igor's check pending
+- **Status:** implemented in 4de308b; verified on the host (entry, normalising; since 1cd57dd the key map: digits, Return, Delete, a modified digit left to the system; since 7a2084b the keypad, its Enter, and Caps Lock, also with SwiftUI's own key presses in a window never shown; since 4894aa5 ⌃C left to the system, in KeysTests); the keys reaching the window are Igor's check pending
 
 #### Use Case:
 - **As a** person who knows how long they want
@@ -21,6 +21,16 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 - **Given:** the timer window is focused and idle
 - **When:** I type `5`, `0`, `0` and press Return
 - **Then:** the display fills from the right as I type (`00:05`, `00:50`, `05:00`) and Return starts a five-minute countdown
+
+- **Scenario:** The keypad, or Caps Lock on
+- **Given:** the timer window is focused and idle
+- **When:** I type the digits on the keypad and press its Enter, or type them with Caps Lock on
+- **Then:** they set and start the timer as the plain keys do; ⌘, ⌃, ⌥ or Shift held with a digit still leaves it to the system
+
+- **Scenario:** Control-C, which types the same character as the keypad's Enter
+- **Given:** the timer window is focused and idle
+- **When:** I press ⌃C
+- **Then:** the timer does not start; the key is left to the system
 
 - **Scenario:** Starting again
 - **Given:** a countdown has finished or was reset

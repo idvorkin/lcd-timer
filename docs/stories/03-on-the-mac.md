@@ -109,7 +109,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 ### User Story 012:
 
 - **Summary:** Lock me out of the Mac for the length of the countdown
-- **Status:** implemented in 7cea64e, 12479be (corner button), 114b143 (⌘ keys ask instead of quitting); verified on the host (lines, asking, timeout, ⌘ keys ask; since da605bf also lock → zero → lift, Y giving up, Space doing nothing while locked, L on a paused or running countdown, with an injected clock; since 1cd57dd the keys: L only unmodified, Escape then Y on the lock screen); the look in `just snapshots`; covering every screen, the keys reaching the lock screen, ⌘Q not quitting and ⌘Tab blocked are Igor's check pending
+- **Status:** implemented in 7cea64e, 12479be (corner button), 114b143 (⌘ keys ask instead of quitting); verified on the host (lines, asking, timeout, ⌘ keys ask; since da605bf also lock → zero → lift, Y giving up, Space doing nothing while locked, L on a paused or running countdown, with an injected clock; since 1cd57dd the keys: L only unmodified, Escape then Y on the lock screen; since 7a2084b L with Caps Lock on); the look in `just snapshots`; covering every screen, the keys reaching the lock screen, ⌘Q not quitting and ⌘Tab blocked are Igor's check pending
 - **Why:** "a button which I press locks me out for that time (though I can abort)… maybe a motivational thing like are you sure? With some eulogy lines"
 
 #### Use Case:
@@ -139,7 +139,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 - **Then:** the app does not quit and the lock stays; the key does what Escape does, so "Are you sure?" asks first
 
 - **Notes:** The duration is the timer's own: L with nothing typed locks for the last time set, and L on a running
-  or paused countdown locks the rest of it. Space does nothing while locked, since a pause would hold the lock
+  or paused countdown locks the rest of it. L locks with Caps Lock on too; Shift-L does not. Space does nothing while locked, since a pause would hold the lock
   forever. The menu bar menu has *Lock Me Out*. ⌥⌘Esc still force-quits: a speed bump, not a jail. ⌘ keys reach
   the app's main menu before the lock screen, so a local key monitor catches them while locked; unlocked, ⌘Q
   quits as usual. The lines
