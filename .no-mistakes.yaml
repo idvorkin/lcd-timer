@@ -7,7 +7,7 @@ commands:
 # No GitHub workflows in this repo; `just test` (swift test, ~1s) is the whole suite.
 no_ci: true
 
-# Pipeline rule 1 (~/tmp/agent/locks/PIPELINE-RULES.md): the test step stays on the host.
+# The test step stays on the host.
 test:
   instructions: |
     Host rung only: run the touched module's host tests (`swift test --filter <Suite>`) and read the diff.

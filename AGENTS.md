@@ -35,10 +35,10 @@ project.
 
 ## Rules
 
-- **Every feature or behaviour change updates the user stories** (`docs/stories/`) in the same commit or the
-  next: a new capability gets a story in its journey (Cohn + Gherkin, `user-story` skill) with a `Status:` line
-  naming its commit and where it was verified; a changed behaviour edits the story's acceptance criteria and adds
-  its commit to the `Status:` line. Status lives only on the stories. No story, not done.
+- **A change updates the user stories** (`docs/stories/`) **only when what Igor sees or does changes**, in the same
+  commit or the next: a new capability gets a story in its journey (Cohn + Gherkin, `user-story` skill) with a
+  `Status:` line naming its commit and where it was verified; a changed behaviour edits the story's acceptance criteria and adds
+  its commit to the `Status:` line. Status lives only on the stories.
 - **Test ladder**: host `just test` → `just snapshots` (the look) → `just run` (the app on the Mac, Igor's eye
   for windows, keys, sound and notifications). Verify on the cheapest rung that can see the change and say which
   rung you used. Anything with a clock takes an injected clock so it is tested on the host, never by waiting.
@@ -61,5 +61,6 @@ project.
   flight, unless review or test asked for that fix. Never restart the no-mistakes daemon or reboot while runs are
   active. Live checks (`just snapshots`, `just run`) happen once, in the driving session's build turn, and go in
   the PR body; the test step stays on the host (`test.instructions` in `.no-mistakes.yaml`).
-- **Review settles in one fix round.** In round 1, fix every error and warning together. In later rounds, fix
-  errors only and decide info findings in one pass. Cap review at 2 rounds; file the rest as issues.
+- **Review ends by round 3.** Round 1: fix every error and warning together. Round 2: fix errors only and decide the
+  info findings in one pass. Round 3: fix nothing; file everything it raised as issues and approve. An ask-user
+  finding is never yours to approve: it goes to whoever started you.
