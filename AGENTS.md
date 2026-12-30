@@ -13,7 +13,7 @@ project.
 | `just test-linux` | on a Linux box: TimerCore's tests on Linux Swift, then the app cross-built for macOS (compiled, not run) |
 | `just fmt` | reformats every Swift file with swift-format (`.swift-format`) |
 | `just lint` | fails on unformatted code, then on SwiftLint findings (`.swiftlint.yml`, `brew install swiftlint`) |
-| `just run` | release build, wrapped into `build/LCD Timer.app`, ad-hoc signed, opened |
+| `just run` | release build, wrapped into `build/LCD Timer.app`, stamped with the commit count and commit, signed with the Mac's Apple Development identity, opened |
 | `just install` | builds and copies the app into `/Applications` (a snapshot) |
 | `just live-install` | builds and symlinks `/Applications/LCD Timer.app` to the build, so later builds are what opens |
 | `just snapshots` | renders every face and the menu bar pill to `build/snapshots/*.png` |
@@ -24,6 +24,8 @@ project.
   Other SwiftUI macros would hit the same wall; check `swift build` after adding one.
 - **Screenshots need Screen Recording permission**, which the terminal may not have. `just snapshots` renders
   the real views through `ImageRenderer` instead; look at those before claiming a visual change works.
+- **No signing identity on this Mac?** `LCD_TIMER_IDENTITY=- just run` signs ad hoc. The shared Mac update replaces
+  only an app signed by the same team, so never install such a copy.
 - A "plugin for module … not found" error that appears after an interrupted build clears with `rm -rf .build`.
 
 ## Read these before working

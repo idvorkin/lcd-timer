@@ -1,3 +1,4 @@
+import BugKit
 import SwiftUI
 import TimerCore
 
@@ -31,6 +32,7 @@ struct MenuBarLabel: View {
 }
 
 struct MenuBarMenu: View {
+    let updater: BugKitMacUpdater
     @Environment(TimerModel.self) private var model
 
     var body: some View {
@@ -43,6 +45,7 @@ struct MenuBarMenu: View {
         Button("Lock Me Out") { model.lockOut() }
         Button("Show Timer") { OpenWindowBox.shared.open() }
         Divider()
+        BugKitMacUpdateMenuItem(updater)
         Button("Quit LCD Timer") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
     }

@@ -1,19 +1,37 @@
+import BugKit
 import SwiftUI
 import TimerCore
 
-/// The timer window's content: the LED word over the LED time, as big as the window allows (story 002), with the
-/// keyboard driving everything (stories 004, 005) and a click doing what Space does.
-struct TimerFaceView: View {
+/// The timer window: the face on its black panel and, when an update is ready and no countdown is on, BugKit's
+/// *Restart to update* banner above it (story 015).
+struct TimerWindow: View {
+    let updater: BugKitMacUpdater
     @Environment(TimerModel.self) private var model
-    @FocusState private var focused: Bool
 
     /// How opaque the black panel is as a window, so what is underneath still shows a little (story 008).
     /// Full screen is solid black: there it is the wall clock (story 009).
     static let windowedOpacity = 0.75
 
     var body: some View {
+        VStack(spacing: 0) {
+            // Beside the face, not around it: the face keeps its identity, and so its keyboard focus, as this goes.
+            if !model.session.holdsRestart(at: model.now) {
+                Color.clear.frame(height: 0).bugKitMacUpdates(updater)
+            }
+            TimerFaceView()
+        }
+        .background(Color.black.opacity(model.isFullScreen ? 1 : Self.windowedOpacity).ignoresSafeArea())
+    }
+}
+
+/// The LED word over the LED time, as big as the window allows (story 002), with the keyboard driving everything
+/// (stories 004, 005) and a click doing what Space does.
+struct TimerFaceView: View {
+    @Environment(TimerModel.self) private var model
+    @FocusState private var focused: Bool
+
+    var body: some View {
         FaceLayout(face: model.face)
-            .background(Color.black.opacity(model.isFullScreen ? 1 : Self.windowedOpacity))
             .contentShape(Rectangle())
             .onTapGesture { model.toggle() }
             // The corner buttons go under the keys list, so a click anywhere on the list only puts it away (story 013).

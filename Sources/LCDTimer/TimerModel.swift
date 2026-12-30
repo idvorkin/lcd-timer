@@ -1,4 +1,5 @@
 import AppKit
+import BugKit
 import Observation
 import SwiftUI
 import TimerCore
@@ -31,6 +32,8 @@ final class TimerModel {
     @ObservationIgnored private var ticker: Timer?
     @ObservationIgnored private let notifications = Notifications()
     @ObservationIgnored private let lockWindows = LockWindows()
+    /// Story 015: while set, no update is put in place and the app never restarts.
+    @ObservationIgnored private let busy = BugKitBusyMark()
 
     private enum Keys {
         static let duration = "lastDuration"
@@ -100,6 +103,7 @@ final class TimerModel {
         }
         perform(reports, at: time)
         updateTicker(at: time)
+        busy.set(next.holdsRestart(at: time) ? .timer : nil)
     }
 
     /// The Mac's side of each event (stories 006, 012).

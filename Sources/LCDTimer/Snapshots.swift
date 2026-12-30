@@ -30,7 +30,7 @@ enum Snapshots {
         let busy = LinearGradient(colors: [.white, .blue, .yellow], startPoint: .topLeading, endPoint: .bottomTrailing)
         write(
             FaceLayout(face: faces[1].1)
-                .background(Color.black.opacity(TimerFaceView.windowedOpacity))
+                .background(Color.black.opacity(TimerWindow.windowedOpacity))
                 .frame(width: 480, height: 200)
                 .background(busy),
             to: directory.appendingPathComponent("running-over-content.png"))

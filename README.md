@@ -12,6 +12,7 @@ faintly there, drawn rather than typed, as big as the window.
   ⌃⌘F makes the Mac a wall clock; close the window and the time left stays in the menu bar.
 - **Lock me out.** L starts the countdown with every screen greyed out until zero. Escape asks "Are you
   sure?" with a line about what the minutes are for; Y gives up.
+- **Updates itself.** A newer build in Applications shows *Restart to update* (⌘U), never during a countdown.
 - **Always right.** The countdown keeps its end time, so sleep and a hidden window never make it drift.
 
 ![The translucent panel over other content](docs/screenshots/over-content.png)
@@ -26,6 +27,9 @@ just run          # builds "build/LCD Timer.app" and opens it
 just install      # copies the app into /Applications
 just live-install # links /Applications to the build, so each `just app` is what opens
 ```
+
+`just app` signs with the Mac's Apple Development identity, which the self-update needs. Without one, set
+`LCD_TIMER_IDENTITY=-` to sign ad hoc.
 
 The spec is the [user stories](docs/stories/README.md); agent rules are in [AGENTS.md](AGENTS.md). The LED look
 is ported from the Gym Timer in [context-grabber](https://github.com/idvorkin/context-grabber).

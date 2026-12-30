@@ -68,6 +68,13 @@ public struct TimerSession: Equatable, Sendable {
         phase(at: now) == .running || lockout != nil
     }
 
+    /// Whether a restart of the app would lose a countdown: running, paused or locked. An update waits for its end
+    /// (story 015).
+    public func holdsRestart(at now: Date) -> Bool {
+        let phase = phase(at: now)
+        return phase == .running || phase == .paused || lockout != nil
+    }
+
     // Every action settles the clock first (`tick`): a key that lands after zero but before the app's next tick
     // still gets the chime and lifts the lock before the key does anything (lcd-9pd). A second `tick` at the same
     // moment reports nothing, so actions that call other actions never announce twice.
