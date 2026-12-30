@@ -93,11 +93,12 @@ struct KeysHelp: View {
         ("L", "lock me out until zero"),
         ("⌘P", "pin on top"),
         ("⌃⌘F", "full screen"),
+        ("⌘U", "restart to update"),
         ("?", "these keys"),
     ]
 
     var body: some View {
-        Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 3) {
+        Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 1) {
             ForEach(Self.bindings, id: \.key) { binding in
                 GridRow {
                     Text(binding.key)
@@ -110,7 +111,8 @@ struct KeysHelp: View {
         }
         .font(.system(size: 13, design: .monospaced))
         .minimumScaleFactor(0.5)
-        .padding(12)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

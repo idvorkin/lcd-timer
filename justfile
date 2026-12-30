@@ -43,7 +43,7 @@ app:
     rm -rf build/AppIcon.iconset
     "{{app}}/Contents/MacOS/LCDTimer" --icon build/AppIcon.iconset
     iconutil -c icns build/AppIcon.iconset -o "{{app}}/Contents/Resources/AppIcon.icns"
-    "$({{bugkit_scripts}})/stamp-build-number.sh" "{{app}}/Contents/Info.plist" .
+    env -u CURRENT_PROJECT_VERSION -u STAMP_BUILD_NUMBER_OPTIONAL "$({{bugkit_scripts}})/stamp-build-number.sh" "{{app}}/Contents/Info.plist" .
     # Untracked files count as dirty too: SwiftPM compiles a new source file before git knows it.
     plutil -replace BugKitCommit -string "$(git rev-parse HEAD)$([ -z "$(git status --porcelain)" ] || echo -dirty)" "{{app}}/Contents/Info.plist"
     "$({{bugkit_scripts}})/whats-new.sh" "{{app}}/Contents/Resources/whats-new.json" --base-url "https://github.com/idvorkin/lcd-timer/blob/main/docs/stories/"
