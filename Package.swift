@@ -5,8 +5,8 @@ let package = Package(
     name: "LCDTimer",
     platforms: [.macOS(.v14)],
     dependencies: [
-        // The session log and crash capture (story 014). Pinned to a tag: the train's bug-kit release.
-        .package(url: "https://github.com/idvorkin/bug-kit.git", exact: "0.3.4")
+        // The session log, crash capture (story 014) and the Mac update (story 015), which no tag has yet.
+        .package(url: "https://github.com/idvorkin/bug-kit.git", revision: "b2e1e8cc51ca81619087f74facc5219607782f65")
     ],
     targets: [
         // Platform-free: glyphs, geometry, the countdown and the typed entry. Tested on the host.

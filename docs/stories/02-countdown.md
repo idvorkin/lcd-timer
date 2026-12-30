@@ -134,7 +134,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 ### User Story 013:
 
 - **Summary:** ? shows every key
-- **Status:** implemented in 9f4934f, 7a247e8 (a click on the list over the corner buttons only dismisses it); the list verified in `just snapshots`; ? opening it and any key only putting it away verified on the host since 1cd57dd; the key reaching the window, the corner button and that click are Igor's check pending
+- **Status:** implemented in 9f4934f, 7a247e8 (a click on the list over the corner buttons only dismisses it) and a19350b (the ⌘U row); the list with ⌘U was rendered on the Mac with `--snapshots` at 480×200 and every row was readable; ? opening it and any key only putting it away verified on the host since 1cd57dd; the key reaching the window, the corner button and that click are Igor's check pending
 - **Why:** "a ? to see the bindings, I don't see how to do it"
 
 #### Use Case:

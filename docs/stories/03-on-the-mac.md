@@ -35,7 +35,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 - **Notes:** ⌘P toggles the pin; unpinned, it is an ordinary window, which macOS keeps off a full-screen app's
   Space (measured: the window lived on a desktop Space while ⌘Tab made the app active with nothing on screen),
   so a first launch is pinned. The pin and the window's frame are
-  remembered. The panel is black at 75% opacity (`TimerFaceView.windowedOpacity`); `just snapshots` writes
+  remembered. The panel is black at 75% opacity (`TimerWindow.windowedOpacity`); `just snapshots` writes
   `running-over-content.png` to judge it.
 - **Issues:** none yet
 
@@ -188,3 +188,43 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 - **Notes:** bug-kit's `SessionLog` and `CrashReports`, given the Application Support folder instead of their
   Documents default. `os.Logger` and `just logs` stay for live logs. The report dialog and MetricKit are iOS only.
 - **Issues:** bug-kit#29 (fixed in v0.3.1), lcd-5qq
+
+---
+
+### User Story 015:
+
+- **Summary:** The timer updates itself, and never during a countdown
+- **Status:** implemented in 7f76749, a19350b (always stamp the commit count) and 64ea567 (include untracked files in the dirty stamp); verified on the host (what counts as busy and the commit count stamp); the Mac trials with ad-hoc-signed copies preceded a19350b and showed that a press restarted into the build put in place, a 20 s countdown held the restart until zero, ⌘U reached the updater, and the banner was readable at five window sizes; after those commits, with copies and a helper signed by the Apple Development identity in a scratch folder, the helper refused an ad-hoc-signed build, swapped in a signed one under the running timer, the timer restarted into it, and the version before could be put back; the full ten minutes, a screen lock with an update ready and an update in Applications are to be verified
+- **Why:** "all the apps should have auto-installers, and they should just say, hey, there's a new version"
+
+#### Use Case:
+- **As a** person who keeps the timer open for days
+- **I want to** have it move to each new build by itself
+- **so that** I run the newest one without installing anything, and no countdown is ever cut short
+
+#### Acceptance Criteria:
+- **Scenario:** A newer build is put in place while the timer is idle
+- **Given:** the timer runs from Applications, and the Mac's update helper has put a newer build there
+- **When:** I look at the timer window
+- **Then:** a banner above the digits says *Build N is ready*, with *What's new*, *Restart to update* and a close button; ⌘U and the menu bar menu's *Restart to Update…* restart into it too, and after ten untouched minutes the timer restarts by itself
+
+- **Scenario:** A countdown is on
+- **Given:** a countdown is running, paused or locking the screen
+- **When:** a newer build is ready
+- **Then:** the helper puts nothing in place, no banner covers the digits and the timer doesn't restart, until the countdown ends or I reset it
+
+- **Scenario:** Telling two builds apart
+- **Given:** I built the app with `just app`
+- **When:** I read its Info.plist or the first line of its session log
+- **Then:** the build number is the commit count, and `BugKitCommit` in the Info.plist names the commit, with `-dirty` when the checkout had changes of its own
+
+- **Scenario:** An untracked file goes into the build
+- **Given:** I added a Swift file under `Sources/LCDTimer` without tracking it in Git
+- **When:** I build with `just app` even with `status.showUntrackedFiles=no`
+- **Then:** `BugKitCommit` ends in `-dirty`
+
+- **Notes:** bug-kit's shared Mac update (its stories 105 to 107) owns the helper, the banner's words and the
+  way back to the version before. Install the first signed copy by hand (see [build and signing](../../README.md#build)).
+  At the smallest window sizes the banner takes the digits' place until it is
+  closed or a countdown starts. In full screen, or with the window closed, the timer restarts only when asked.
+- **Issues:** none yet

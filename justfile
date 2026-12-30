@@ -1,6 +1,13 @@
 app := "build/LCD Timer.app"
 installed := "/Applications/" + file_name(app)
 
+# The shared Mac update replaces the app only with one signed by the same team. On a Mac without that identity,
+# `LCD_TIMER_IDENTITY=- just run` signs ad hoc.
+identity := env("LCD_TIMER_IDENTITY", "Apple Development")
+
+# BugKit's scripts folder: ~/gits/bug-kit when there is one, else the package checkout that `swift build` made.
+bugkit_scripts := ".build/checkouts/bug-kit/scripts/bugkit-scripts.sh --min 2 --checkout .build/checkouts/bug-kit"
+
 # Shared entry points across Igor's native repos: just build, test, install, run.
 alias build := app
 
@@ -36,7 +43,13 @@ app:
     rm -rf build/AppIcon.iconset
     "{{app}}/Contents/MacOS/LCDTimer" --icon build/AppIcon.iconset
     iconutil -c icns build/AppIcon.iconset -o "{{app}}/Contents/Resources/AppIcon.icns"
-    codesign --force --sign - "{{app}}"
+    env -u CURRENT_PROJECT_VERSION -u STAMP_BUILD_NUMBER_OPTIONAL "$({{bugkit_scripts}})/stamp-build-number.sh" "{{app}}/Contents/Info.plist" .
+    # Untracked files count as dirty too: SwiftPM compiles a new source file before git knows it.
+    commit=$(git rev-parse HEAD) && changes=$(git status --porcelain --untracked-files=normal) && plutil -replace BugKitCommit -string "$commit${changes:+-dirty}" "{{app}}/Contents/Info.plist"
+    "$({{bugkit_scripts}})/whats-new.sh" "{{app}}/Contents/Resources/whats-new.json" --base-url "https://github.com/idvorkin/lcd-timer/blob/main/docs/stories/"
+    # One signing at a time on this Mac, shared with the other apps' builds.
+    mkdir -p "$HOME/tmp/agent/locks"
+    lockf -k -t 900 "$HOME/tmp/agent/locks/xcode-signing.lock" codesign --force --timestamp=none --sign "{{identity}}" "{{app}}"
 
 # Build the app and open it: the second rung.
 run: app

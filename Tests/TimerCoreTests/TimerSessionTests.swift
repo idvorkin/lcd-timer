@@ -264,6 +264,24 @@ extension [TimerSession.Report] {
     #expect(!locked.needsClock(at: t0 + 61))
 }
 
+// Story 015: an update never interrupts a countdown, a paused one included; idle and done lose nothing.
+
+@Test func aCountdownHoldsARestartUntilItEndsOrIsReset() {
+    var session = TimerSession(duration: 60)
+    #expect(!session.holdsRestart(at: t0))
+    session.commit(at: t0)
+    #expect(session.holdsRestart(at: t0 + 59))
+    session.toggle(at: t0 + 59)
+    #expect(session.holdsRestart(at: t0 + 3600))
+    session.toggle(at: t0 + 3600)
+    session.tick(at: t0 + 3601)
+    #expect(!session.holdsRestart(at: t0 + 3601))
+
+    session.commit(at: t0 + 3700)
+    session.reset(at: t0 + 3710)
+    #expect(!session.holdsRestart(at: t0 + 3710))
+}
+
 @Test func theDisplayChangesOncePerSecondWhileRunningAndNeverWhileIdle() {
     var session = TimerSession(duration: 60)
     #expect(session.display(at: t0) == session.display(at: t0 + 3600))
