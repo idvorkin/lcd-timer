@@ -194,7 +194,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 ### User Story 015:
 
 - **Summary:** The timer updates itself, and never during a countdown
-- **Status:** not implemented
+- **Status:** implemented in 7f76749; verified on the host (what counts as busy) and on the Mac with ad-hoc-signed trial copies: a press restarted into the build put in place, a 20 s countdown held the restart until zero, ⌘U reached the updater, and the banner was read from pictures at five window sizes; the full ten minutes and an update in Applications are to be verified
 - **Why:** "all the apps should have auto-installers, and they should just say, hey, there's a new version"
 
 #### Use Case:
