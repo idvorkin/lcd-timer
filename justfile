@@ -45,7 +45,7 @@ app:
     iconutil -c icns build/AppIcon.iconset -o "{{app}}/Contents/Resources/AppIcon.icns"
     env -u CURRENT_PROJECT_VERSION -u STAMP_BUILD_NUMBER_OPTIONAL "$({{bugkit_scripts}})/stamp-build-number.sh" "{{app}}/Contents/Info.plist" .
     # Untracked files count as dirty too: SwiftPM compiles a new source file before git knows it.
-    plutil -replace BugKitCommit -string "$(git rev-parse HEAD)$([ -z "$(git status --porcelain)" ] || echo -dirty)" "{{app}}/Contents/Info.plist"
+    commit=$(git rev-parse HEAD) && changes=$(git status --porcelain --untracked-files=normal) && plutil -replace BugKitCommit -string "$commit${changes:+-dirty}" "{{app}}/Contents/Info.plist"
     "$({{bugkit_scripts}})/whats-new.sh" "{{app}}/Contents/Resources/whats-new.json" --base-url "https://github.com/idvorkin/lcd-timer/blob/main/docs/stories/"
     # One signing at a time on this Mac, shared with the other apps' builds.
     mkdir -p "$HOME/tmp/agent/locks"
