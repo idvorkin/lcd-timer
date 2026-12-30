@@ -194,7 +194,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 ### User Story 015:
 
 - **Summary:** The timer updates itself, and never during a countdown
-- **Status:** implemented in 7f76749, a19350b (always stamp the commit count) and 64ea567 (include untracked files in the dirty stamp); verified on the host (what counts as busy and the commit count stamp); the Mac trials with ad-hoc-signed copies preceded a19350b and showed that a press restarted into the build put in place, a 20 s countdown held the restart until zero, ⌘U reached the updater, and the banner was readable at five window sizes; the full ten minutes and an update in Applications are to be verified
+- **Status:** implemented in 7f76749, a19350b (always stamp the commit count) and 64ea567 (include untracked files in the dirty stamp); verified on the host (what counts as busy and the commit count stamp); the Mac trials with ad-hoc-signed copies preceded a19350b and showed that a press restarted into the build put in place, a 20 s countdown held the restart until zero, ⌘U reached the updater, and the banner was readable at five window sizes; after those commits, with copies and a helper signed by the Apple Development identity in a scratch folder, the helper refused an ad-hoc-signed build, swapped in a signed one under the running timer, the timer restarted into it, and the version before could be put back; the full ten minutes, a screen lock with an update ready and an update in Applications are to be verified
 - **Why:** "all the apps should have auto-installers, and they should just say, hey, there's a new version"
 
 #### Use Case:
