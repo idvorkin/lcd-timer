@@ -194,7 +194,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 ### User Story 015:
 
 - **Summary:** The timer updates itself, and never during a countdown
-- **Status:** implemented in 7f76749 and a19350b (always stamp the commit count); verified on the host (what counts as busy and the commit count stamp); the Mac trials with ad-hoc-signed copies preceded a19350b and showed that a press restarted into the build put in place, a 20 s countdown held the restart until zero, ⌘U reached the updater, and the banner was readable at five window sizes; the full ten minutes and an update in Applications are to be verified
+- **Status:** implemented in 7f76749, a19350b (always stamp the commit count) and 64ea567 (include untracked files in the dirty stamp); verified on the host (what counts as busy and the commit count stamp); the Mac trials with ad-hoc-signed copies preceded a19350b and showed that a press restarted into the build put in place, a 20 s countdown held the restart until zero, ⌘U reached the updater, and the banner was readable at five window sizes; the full ten minutes and an update in Applications are to be verified
 - **Why:** "all the apps should have auto-installers, and they should just say, hey, there's a new version"
 
 #### Use Case:
@@ -218,9 +218,13 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 - **When:** I read its Info.plist or the first line of its session log
 - **Then:** the build number is the commit count, and `BugKitCommit` in the Info.plist names the commit, with `-dirty` when the checkout had changes of its own
 
-- **Notes:** bug-kit's shared Mac update (its stories 105 to 107), which owns the helper, the banner's words and the
-  way back to the version before. The helper takes only an app signed by the same team, so `just app` signs with the
-  Mac's Apple Development identity; `LCD_TIMER_IDENTITY=-` signs ad hoc, and such a copy is not updated. The first
-  signed copy has to be installed by hand. At the smallest window sizes the banner takes the digits' place until it is
+- **Scenario:** An untracked file goes into the build
+- **Given:** I added a Swift file under `Sources/LCDTimer` without tracking it in Git
+- **When:** I build with `just app` even with `status.showUntrackedFiles=no`
+- **Then:** `BugKitCommit` ends in `-dirty`
+
+- **Notes:** bug-kit's shared Mac update (its stories 105 to 107) owns the helper, the banner's words and the
+  way back to the version before. Install the first signed copy by hand (see [build and signing](../../README.md#build)).
+  At the smallest window sizes the banner takes the digits' place until it is
   closed or a countdown starts. In full screen, or with the window closed, the timer restarts only when asked.
 - **Issues:** none yet

@@ -19,7 +19,7 @@ faintly there, drawn rather than typed, as big as the window.
 
 ## Build
 
-Needs only the Command Line Tools and [`just`](https://github.com/casey/just).
+Use the Command Line Tools and [`just`](https://github.com/casey/just) in a Git checkout with the full commit history.
 
 ```sh
 just test         # host tests for TimerCore
@@ -28,8 +28,9 @@ just install      # copies the app into /Applications
 just live-install # links /Applications to the build, so each `just app` is what opens
 ```
 
-`just app` signs with the Mac's Apple Development identity, which the self-update needs. Without one, set
-`LCD_TIMER_IDENTITY=-` to sign ad hoc.
+By default, `just app` signs with the Mac's Apple Development identity. The update helper requires both builds
+to be signed by the same team. For a local run without a signing identity, use `LCD_TIMER_IDENTITY=- just run`
+to sign ad hoc. The helper skips ad hoc builds.
 
 The spec is the [user stories](docs/stories/README.md); agent rules are in [AGENTS.md](AGENTS.md). The LED look
 is ported from the Gym Timer in [context-grabber](https://github.com/idvorkin/context-grabber).
