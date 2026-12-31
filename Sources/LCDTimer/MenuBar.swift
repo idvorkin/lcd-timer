@@ -17,13 +17,17 @@ struct MenuBarLabel: View {
 
     /// A black pill with the LED digits on it, so it reads on a light or a dark menu bar.
     @MainActor
-    static func render(text: String, tone: Tone) -> NSImage {
+    static func pill(text: String, tone: Tone) -> some View {
         let height: CGFloat = 11
-        let content = LedView(text: text, color: tone.color, height: height)
+        return LedView(text: text, color: tone.color, height: height)
             .padding(.horizontal, 2)
             .background(Color.black, in: RoundedRectangle(cornerRadius: 4))
             .frame(height: 18)
-        let renderer = ImageRenderer(content: content)
+    }
+
+    @MainActor
+    static func render(text: String, tone: Tone) -> NSImage {
+        let renderer = ImageRenderer(content: pill(text: text, tone: tone))
         renderer.scale = NSScreen.main?.backingScaleFactor ?? 2
         let image = renderer.nsImage ?? NSImage()
         image.isTemplate = false

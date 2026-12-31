@@ -22,10 +22,12 @@ faintly there, drawn rather than typed, as big as the window.
 Use the Command Line Tools and [`just`](https://github.com/casey/just) in a Git checkout with the full commit history.
 
 ```sh
-just test         # host tests for TimerCore
+just test         # host tests
 just run          # builds "build/LCD Timer.app" and opens it
 just install      # copies the app into /Applications
 just live-install # links /Applications to the build, so each `just app` is what opens
+just test-release # the test round that decides whether a build is offered
+just ota          # packages this commit's signed app for the build watcher; sends nothing
 ```
 
 By default, `just app` signs with the Mac's Apple Development identity. The update helper requires both builds
