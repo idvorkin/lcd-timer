@@ -60,11 +60,19 @@ enum Snapshots {
         exit(0)
     }
 
+    /// Ends the program when a picture can't be made: `just test-release` offers a build by this exit code (story 016).
     static func write(_ view: some View, to url: URL, scale: CGFloat = 2) {
         let renderer = ImageRenderer(content: view)
         renderer.scale = scale
-        guard let image = renderer.cgImage else { return }
-        let bitmap = NSBitmapImageRep(cgImage: image)
-        try? bitmap.representation(using: .png, properties: [:])?.write(to: url)
+        let bitmap = renderer.cgImage.map(NSBitmapImageRep.init(cgImage:))
+        do {
+            guard let png = bitmap?.representation(using: .png, properties: [:]) else {
+                throw CocoaError(.fileWriteUnknown)
+            }
+            try png.write(to: url)
+        } catch {
+            FileHandle.standardError.write(Data("can't draw \(url.path): \(error.localizedDescription)\n".utf8))
+            exit(1)
+        }
     }
 }

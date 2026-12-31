@@ -9,7 +9,7 @@ project.
 
 | Command | What it does |
 |---|---|
-| `just test` | host tests for TimerCore, about a second |
+| `just test` | host tests, a few seconds: TimerCore's, then what `just ota` and `just test-release` answer the build watcher |
 | `just test-linux` | on a Linux box: TimerCore's tests on Linux Swift, then the app cross-built for macOS (compiled, not run) |
 | `just fmt` | reformats every Swift file with swift-format (`.swift-format`) |
 | `just lint` | fails on unformatted code, then on SwiftLint findings (`.swiftlint.yml`, `brew install swiftlint`) |
@@ -17,6 +17,8 @@ project.
 | `just install` | builds and copies the app into `/Applications` (a snapshot) |
 | `just live-install` | builds and symlinks `/Applications/LCD Timer.app` to the build, so later builds are what opens |
 | `just snapshots` | renders every face and the menu bar pill to `build/snapshots/*.png` |
+| `just test-release` | the round that decides whether a build is offered (story 016): `just test`, then an ad hoc copy that must draw every snapshot; needs no key |
+| `just ota` | the signed app of a clean commit, zipped for BugKit's build watcher, which holds it until `just test-release` passed; sends nothing |
 | `just logs` | streams the app's log (start, toggle, reset, wake, done) |
 
 - **Builds with the Command Line Tools, not Xcode.** The SDK's SwiftUI `@State` is a macro whose plugin ships

@@ -14,9 +14,10 @@ alias build := app
 default:
     @just --list
 
-# Host tests for TimerCore (~1 s). The first rung of the test ladder.
+# Host tests (seconds): TimerCore's, then what `just ota` and `just test-release` answer the build watcher.
 test:
     swift test
+    python3 -B -m unittest -q scripts/test_release_recipes.py
 
 # The Linux rung, on a Linux box (scripts/test-linux.sh says what it needs): TimerCore's tests run on Linux, then the
 # app cross-built for macOS with a Darwin Swift SDK, compiled and never run.
@@ -72,6 +73,37 @@ snapshots: app
     rm -rf build/snapshots
     "{{app}}/Contents/MacOS/LCDTimer" --snapshots build/snapshots
     ls build/snapshots
+
+# BugKit's build watcher (scripts/ota-watch.sh) runs the next two for each new commit on main (story 016). `ota` sends
+# nothing itself: the watcher reads its "ota-package:" line, sends the file to the Cockpit to be held, and has it offered
+# only when `test-release` passed on the same commit. Exits: 65 the checkout has changes of its own; 75 the signing lock
+# stayed busy.
+
+# This commit's signed app as a package for the build watcher; sends nothing.
+ota:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    commit=$(git rev-parse HEAD)
+    unchanged() {
+      [ "$(git rev-parse HEAD)" = "$commit" ] && [ -z "$(git status --porcelain --untracked-files=normal)" ] || {
+        echo "ota: the checkout has changes of its own, or moved during the build; no package" >&2
+        exit 65
+      }
+    }
+    unchanged
+    just app
+    unchanged
+    . "$({{bugkit_scripts}})/release-common.sh"
+    file=lcd-timer-${commit:0:8}
+    [ "$(release_channel . "$commit")" = main ] || file=$file-branch
+    rm -rf build/ota
+    mkdir -p build/ota
+    ditto -c -k --keepParent "{{app}}" "build/ota/$file.zip"
+    echo "ota-package: $file.zip at $PWD/build/ota/$file.zip"
+
+# A build's full test round, which decides whether it is offered: the host tests, then the app built and its faces drawn.
+test-release:
+    scripts/test-release.sh
 
 # Stream the app's log (start, toggle, reset, wake, done).
 logs:
