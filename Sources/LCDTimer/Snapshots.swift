@@ -52,9 +52,8 @@ enum Snapshots {
                 to: directory.appendingPathComponent("\(name).png"), scale: 1)
         }
         for (name, text, tone) in [("menubar-idle", "8", Tone.white), ("menubar-running", "04:59", .red)] {
-            let image = MenuBarLabel.render(text: text, tone: tone)
             write(
-                Image(nsImage: image).padding(4).background(Color.gray),
+                MenuBarLabel.pill(text: text, tone: tone).padding(4).background(Color.gray),
                 to: directory.appendingPathComponent("\(name).png"))
         }
         exit(0)

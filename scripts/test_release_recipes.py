@@ -42,7 +42,8 @@ class ReleaseRecipes(unittest.TestCase):
         (self.checkout / ".build/checkouts").mkdir(parents=True)
         (self.checkout / ".build/checkouts/bug-kit").symlink_to(KIT)
         (self.checkout / "scripts").mkdir()
-        for file in ("justfile", ".gitignore", "scripts/test-release.sh"):
+        files = ("justfile", ".gitignore", "scripts/test-release.sh")
+        for file in files:
             shutil.copy(REPO / file, self.checkout / file)
         info = plistlib.loads((REPO / "Support/Info.plist").read_bytes()) | {"BugKitCommit": "COMMIT"}
         (self.home / "Info.plist").write_bytes(plistlib.dumps(info))
@@ -52,7 +53,7 @@ class ReleaseRecipes(unittest.TestCase):
         self.env = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "OTA_", "TEST_RELEASE", "BUG_KIT"))}
         self.env.update(HOME=str(self.home), PATH=f"{self.home / 'bin'}:{os.environ['PATH']}")
         self.git("init", "-q", "-b", "main")
-        self.git("add", "-A")
+        self.git("add", "--", *files)
         self.git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "feat: start")
         self.commit = self.git("rev-parse", "HEAD").strip()
 
