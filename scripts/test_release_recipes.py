@@ -94,6 +94,22 @@ class ReleaseRecipes(unittest.TestCase):
         self.assertEqual(package["file"], f"lcd-timer-{self.commit[:8]}.zip")
         self.assertEqual(package["bundle"], "com.idvorkin.lcdtimer")
 
+    def test_a_new_build_preserves_the_package_for_an_upload_retry(self):
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        code, out = self.run_recipe("ota")
+        self.assertEqual(code, 0, out)
+        first = Path(out.strip().split(" at ")[-1])
+        original = first.read_bytes()
+
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "--allow-empty", "-qm", "feat: next")
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        code, out = self.run_recipe("ota")
+        self.assertEqual(code, 0, out)
+        second = Path(out.strip().split(" at ")[-1])
+        self.assertNotEqual(first, second)
+        self.assertTrue(second.is_file())
+        self.assertEqual(first.read_bytes(), original)
+
     def test_a_branchs_package_never_passes_for_mains(self):
         code, out = self.run_recipe("ota")
         self.assertEqual(code, 0, out)

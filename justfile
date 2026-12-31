@@ -96,8 +96,9 @@ ota:
     . "$({{bugkit_scripts}})/release-common.sh"
     file=lcd-timer-${commit:0:8}
     [ "$(release_channel . "$commit")" = main ] || file=$file-branch
-    rm -rf build/ota
     mkdir -p build/ota
+    # The watcher may still need to send an earlier package again.
+    rm -f "build/ota/$file.zip"
     ditto -c -k --keepParent "{{app}}" "build/ota/$file.zip"
     echo "ota-package: $file.zip at $PWD/build/ota/$file.zip"
 
