@@ -228,3 +228,43 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
   At the smallest window sizes the banner takes the digits' place until it is
   closed or a countdown starts. In full screen, or with the window closed, the timer restarts only when asked.
 - **Issues:** none yet
+
+---
+
+### User Story 016:
+
+- **Summary:** Only a build of the timer that passed its tests is offered
+- **Status:** implemented in 3b0dd89; verified on the host (the watcher takes the package, and what ends a round as passed, failed or undecided) and on the Mac with copies of BugKit's watcher and the Cockpit's intake code in a scratch folder, signed ad hoc: a build was held and not offered until its round passed, and a broken one was refused; a build signed by the team on the real builds page is to be verified
+- **Why:** a build that has not passed its app's full test round stays stored and is not offered
+
+#### Use Case:
+- **As a** person whose timer moves to each new build by itself
+- **I want to** be offered only builds that passed their tests
+- **so that** an update never leaves me with a timer that doesn't work
+
+#### Acceptance Criteria:
+- **Scenario:** A build waits for its tests
+- **Given:** BugKit's build watcher has this app on its list
+- **When:** a commit reaches main
+- **Then:** the Cockpit stores the signed Mac app of that commit and doesn't offer it
+
+- **Scenario:** Its tests pass
+- **Given:** the Cockpit stores a build
+- **When:** `just test-release` passes on the same commit
+- **Then:** the Cockpit offers the build
+
+- **Scenario:** Its tests fail
+- **Given:** the Cockpit stores a build
+- **When:** a part of `just test-release` fails twice
+- **Then:** that build is never offered, not even after a newer one passes
+
+- **Scenario:** Packaging by hand
+- **Given:** a clean checkout
+- **When:** I run `just ota`
+- **Then:** `build/ota/lcd-timer-<sha8>.zip` holds the signed app (`…-branch.zip` off main), and nothing is sent
+
+- **Notes:** The watcher sends, releases and refuses the builds ([bug-kit's rules](https://github.com/idvorkin/bug-kit/blob/main/docs/ops/deploying.md#tested-before-it-is-offered-test-release));
+  this app supplies `just ota` and `just test-release`. The round is the host tests, then a copy signed ad hoc that
+  must draw every picture of `just snapshots`. No test opens the timer's window, so the window, its keys, the chime and
+  the notification stay a person's check, and the round says so.
+- **Issues:** none yet
