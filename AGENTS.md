@@ -47,12 +47,9 @@ project.
 - **Drawn, not typed.** The digits are SwiftUI shapes from the glyph table; no LED font is bundled.
 - **Instrument before theorizing.** For a symptom that only shows in the running app, add a log line, run, read
   it, then fix from evidence. Never ship a second guessed fix.
-- **One commit per issue**, referencing it. Never bundle fixes. Never `git add -A` (`.build/`, `Build/` must
-  stay untracked).
-- **Edit files with the Read, Edit and Write tools.** Not with Python or sed scripts wrapped in a shell command:
-  Igor reads the diffs, and a tool edit shows exactly what changed. Shell is for building, testing and git.
-- **Keyboard first.** Every action has a key; the mouse is never required. Propose with a numeric plan or a
-  trade-off table, then one "do it".
+- **One commit per issue**, referencing it. Small related fixes may share one pull request. Never `git add -A`
+  (`.build/`, `Build/` must stay untracked).
+- **Keyboard first.** Every action has a key; the mouse is never required.
 - **Shared practices for all apps live in idvorkin/bug-kit (README: Shared practices for every app).** A bug in
   BugKit code (dialog, dictation, store, crash capture, CloudKit, listener, What's new), or a practice that
   applies to every app, is filed on idvorkin/bug-kit and linked from here, never fixed in this repo.
