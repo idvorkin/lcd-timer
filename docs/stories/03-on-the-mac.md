@@ -234,7 +234,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 ### User Story 016:
 
 - **Summary:** Only a build of the timer that passed its tests is offered
-- **Status:** implemented in 3b0dd89; verified on the host (the watcher takes the package, and what ends a round as passed, failed or undecided) and on the Mac with copies of BugKit's watcher and the Cockpit's intake code in a scratch folder, signed ad hoc: a build was held and not offered until its round passed, and a broken one was refused; a build signed by the team on the real builds page is to be verified
+- **Status:** implemented in 3b0dd89, 2598849 (a menu bar picture that can't be drawn fails the round) and 21adcbb (an earlier package stays until the watcher has sent it); verified on the host (the watcher takes the package, a new build leaves the earlier package alone, and what ends a round as passed, failed or undecided) and on the Mac with copies of BugKit's watcher and the Cockpit's intake code in a scratch folder, signed ad hoc: a build was held and not offered until its round passed, and a broken one was refused; a menu bar picture that can't be drawn was not provoked, and a build signed by the team on the real builds page is to be verified
 - **Why:** a build that has not passed its app's full test round stays stored and is not offered
 
 #### Use Case:
