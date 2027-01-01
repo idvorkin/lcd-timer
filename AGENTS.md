@@ -51,6 +51,8 @@ project.
   it, then fix from evidence. Never ship a second guessed fix.
 - **One commit per issue**, referencing it. Small related fixes may share one pull request. Never `git add -A`
   (`.build/`, `Build/` must stay untracked).
+- **Beads never go to GitHub.** This repository is public; read the end of `.beads/config.yaml` before changing how
+  they sync.
 - **Keyboard first.** Every action has a key; the mouse is never required.
 - **Shared practices for all apps live in idvorkin/bug-kit (README: Shared practices for every app).** A bug in
   BugKit code (dialog, dictation, store, crash capture, CloudKit, listener, What's new), or a practice that

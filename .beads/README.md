@@ -26,8 +26,7 @@ bd show <issue-id>
 bd update <issue-id> --claim
 bd update <issue-id> --status done
 
-# Sync with Dolt remote
-bd dolt push
+# Beads never go to GitHub: bd dolt push does nothing here (.beads/config.yaml)
 ```
 
 ### Working with Issues
@@ -51,7 +50,7 @@ Issues in Beads are:
 - Fast, lightweight, and stays out of your way
 
 🔧 **Git Integration**
-- Dolt-native sync via bd dolt push / bd dolt pull
+- Dolt-native sync, never through GitHub: this repository is public
 - Branch-aware issue tracking
 - Dolt-native three-way merge resolution
 
