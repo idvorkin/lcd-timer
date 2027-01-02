@@ -274,7 +274,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 ### User Story 017:
 
 - **Summary:** One Build entry holds everything about the build
-- **Status:** implemented in bcd47a1; both menus and the window are to be verified on the Mac
+- **Status:** implemented in bcd47a1 and 3ae73d2 (the window in use comes in front of the pinned timer); verified on the Mac with a copy that opened its own menus: both, with and without a newer build in place, and ⌘U before any menu was opened; the window in front of the timer was verified with a simulated change of focus, as the screen was locked; a restart from the window is to be verified
 - **Why:** "merge the About screen that shows the build with the new Build button on it so those don't take two separate menu items"
 
 #### Use Case:
@@ -292,6 +292,11 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 - **Given:** the timer runs and no menu was opened yet
 - **When:** I press ⌘U
 - **Then:** the Build window opens with this build's version, *Restart to update* when a newer build waits, what's new, and *Details*, closed, with the commit and the repository, each a link to GitHub
+
+- **Scenario:** The timer is pinned
+- **Given:** the timer is pinned on top, in the middle of the screen
+- **When:** I open the Build window
+- **Then:** the window is in front of the timer while I use it, and behind it again once I click the timer
 
 - **Notes:** bug-kit's `BugKitBuildMenuItem` and its window (its story 105); `BugKitRepositoryURL` in `Support/Info.plist`
   makes the links. A restart from the window waits for a countdown as the banner does (story 015).
