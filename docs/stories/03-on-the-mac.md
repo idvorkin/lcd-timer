@@ -194,7 +194,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 ### User Story 015:
 
 - **Summary:** The timer updates itself, and never during a countdown
-- **Status:** implemented in 7f76749, a19350b (always stamp the commit count) and 64ea567 (include untracked files in the dirty stamp); verified on the host (what counts as busy and the commit count stamp); the Mac trials with ad-hoc-signed copies preceded a19350b and showed that a press restarted into the build put in place, a 20 s countdown held the restart until zero, ⌘U reached the updater, and the banner was readable at five window sizes; after those commits, with copies and a helper signed by the Apple Development identity in a scratch folder, the helper refused an ad-hoc-signed build, swapped in a signed one under the running timer, the timer restarted into it, and the version before could be put back; the full ten minutes, a screen lock with an update ready and an update in Applications are to be verified
+- **Status:** implemented in 7f76749, a19350b (always stamp the commit count), 64ea567 (include untracked files in the dirty stamp) and bcd47a1 (⌘U opens the Build window, story 017); verified on the host (what counts as busy and the commit count stamp); the Mac trials with ad-hoc-signed copies preceded a19350b and showed that a press restarted into the build put in place, a 20 s countdown held the restart until zero, ⌘U reached the updater, and the banner was readable at five window sizes; after those commits, with copies and a helper signed by the Apple Development identity in a scratch folder, the helper refused an ad-hoc-signed build, swapped in a signed one under the running timer, the timer restarted into it, and the version before could be put back; the full ten minutes, a screen lock with an update ready and an update in Applications are to be verified
 - **Why:** "all the apps should have auto-installers, and they should just say, hey, there's a new version"
 
 #### Use Case:
@@ -206,7 +206,7 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
 - **Scenario:** A newer build is put in place while the timer is idle
 - **Given:** the timer runs from Applications, and the Mac's update helper has put a newer build there
 - **When:** I look at the timer window
-- **Then:** a banner above the digits says *Build N is ready*, with *What's new*, *Restart to update* and a close button; ⌘U and the menu bar menu's *Restart to Update…* restart into it too, and after ten untouched minutes the timer restarts by itself
+- **Then:** a banner above the digits says *Build N is ready*, with *What's new*, *Restart to update* and a close button, and after ten untouched minutes the timer restarts by itself
 
 - **Scenario:** A countdown is on
 - **Given:** a countdown is running, paused or locking the screen
@@ -267,4 +267,32 @@ Part of the [user stories](README.md); persona, format and the Status vocabulary
   this app supplies `just ota` and `just test-release`. The round is the host tests, then a copy signed ad hoc that
   must draw every picture of `just snapshots`. No test opens the timer's window, so the window, its keys, the chime and
   the notification stay a person's check, and the round says so.
+- **Issues:** none yet
+
+---
+
+### User Story 017:
+
+- **Summary:** One Build entry holds everything about the build
+- **Status:** implemented in bcd47a1; both menus and the window are to be verified on the Mac
+- **Why:** "merge the About screen that shows the build with the new Build button on it so those don't take two separate menu items"
+
+#### Use Case:
+- **As a** person who wonders which build of the timer runs and what changed in it
+- **I want to** find the build, a newer one, what's new and the details behind one menu item
+- **so that** there is one place to look, and it is there whether or not an update waits
+
+#### Acceptance Criteria:
+- **Scenario:** The entry in both menus
+- **Given:** the timer runs
+- **When:** I open the app menu or the menu bar menu
+- **Then:** each holds one item about the build, *Build 412*, or *Build 412 · 415 is ready* while a newer build waits in Applications, and there is no *About LCD Timer* and no *Restart to Update…*
+
+- **Scenario:** Opening it
+- **Given:** the timer runs and no menu was opened yet
+- **When:** I press ⌘U
+- **Then:** the Build window opens with this build's version, *Restart to update* when a newer build waits, what's new, and *Details*, closed, with the commit and the repository, each a link to GitHub
+
+- **Notes:** bug-kit's `BugKitBuildMenuItem` and its window (its story 105); `BugKitRepositoryURL` in `Support/Info.plist`
+  makes the links. A restart from the window waits for a countdown as the banner does (story 015).
 - **Issues:** none yet
