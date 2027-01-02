@@ -12,7 +12,9 @@ faintly there, drawn rather than typed, as big as the window.
   ⌃⌘F makes the Mac a wall clock; close the window and the time left stays in the menu bar.
 - **Lock me out.** L starts the countdown with every screen greyed out until zero. Escape asks "Are you
   sure?" with a line about what the minutes are for; Y gives up.
-- **Updates itself.** A newer build in Applications shows *Restart to update* (⌘U), never during a countdown.
+- **Updates itself.** A newer build in Applications shows *Restart to update*, never during a countdown.
+- **One Build entry.** *Build N* (⌘U) in the app menu and the menu bar menu shows this build, a newer one, what's new
+  and the details.
 - **Always right.** The countdown keeps its end time, so sleep and a hidden window never make it drift.
 
 ![The translucent panel over other content](docs/screenshots/over-content.png)
