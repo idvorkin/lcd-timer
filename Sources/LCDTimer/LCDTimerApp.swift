@@ -31,9 +31,7 @@ struct LCDTimerApp: App {
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 480, height: 200)
         .commands {
-            CommandGroup(after: .appInfo) {
-                BugKitMacUpdateMenuItem(updater).keyboardShortcut("u")
-            }
+            CommandGroup(replacing: .appInfo) { BugKitBuildMenuItem(updater) }  // story 017
             CommandGroup(replacing: .newItem) {}
             CommandGroup(replacing: .printItem) {
                 Button(model.pinned ? "Unpin" : "Pin on Top") { model.pinned.toggle() }

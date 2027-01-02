@@ -49,7 +49,7 @@ struct MenuBarMenu: View {
         Button("Lock Me Out") { model.lockOut() }
         Button("Show Timer") { OpenWindowBox.shared.open() }
         Divider()
-        BugKitMacUpdateMenuItem(updater)
+        BugKitBuildMenuItem(updater)
         Button("Quit LCD Timer") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
     }

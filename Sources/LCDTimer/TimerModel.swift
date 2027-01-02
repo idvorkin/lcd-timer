@@ -51,6 +51,7 @@ final class TimerModel {
         notifications.onOpen = { OpenWindowBox.shared.open() }
         notifications.requestPermission()
         observeWake()
+        keepOtherWindowsAbovePin()
     }
 
     var countdown: Countdown { session.countdown }
@@ -235,6 +236,27 @@ final class TimerModel {
         )
         for button in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
             window.standardWindowButton(button)?.isHidden = pinned
+        }
+    }
+
+    /// The pinned timer floats, so it would cover the Build window (story 017) even while that one is in use.
+    private func keepOtherWindowsAbovePin() {
+        let center = NotificationCenter.default
+        center.addObserver(forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main) {
+            [weak self] note in
+            nonisolated(unsafe) let other = note.object as? NSWindow
+            MainActor.assumeIsolated {
+                guard let self, self.pinned, let other, other !== self.window, other.level == .normal else { return }
+                other.level = .floating
+            }
+        }
+        center.addObserver(forName: NSWindow.didResignKeyNotification, object: nil, queue: .main) {
+            [weak self] note in
+            nonisolated(unsafe) let other = note.object as? NSWindow
+            MainActor.assumeIsolated {
+                guard let self, let other, other !== self.window, other.level == .floating else { return }
+                other.level = .normal
+            }
         }
     }
 }

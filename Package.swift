@@ -6,7 +6,7 @@ let package = Package(
     platforms: [.macOS(.v14)],
     dependencies: [
         // The session log, crash capture (story 014) and the Mac update (story 015).
-        .package(url: "https://github.com/idvorkin/bug-kit.git", exact: "0.4.28")
+        .package(url: "https://github.com/idvorkin/bug-kit.git", exact: "0.4.31")
     ],
     targets: [
         // Platform-free: glyphs, geometry, the countdown and the typed entry. Tested on the host.

@@ -93,7 +93,7 @@ struct KeysHelp: View {
         ("L", "lock me out until zero"),
         ("⌘P", "pin on top"),
         ("⌃⌘F", "full screen"),
-        ("⌘U", "restart to update"),
+        ("⌘U", "this build, what's new"),
         ("?", "these keys"),
     ]
 
